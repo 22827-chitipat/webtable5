@@ -41,9 +41,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ========================================== */
-        /* SIDEBAR (เมนูด้านซ้าย) */
-        /* ========================================== */
+        /* SIDEBAR LEFT */
         .sidebar {
             width: 260px;
             background-color: var(--sidebar-bg);
@@ -59,14 +57,9 @@
             font-weight: 700;
             color: #fff;
             margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
-        .sidebar-brand span {
-            color: #818cf8;
-        }
+        .sidebar-brand span { color: #818cf8; }
 
         .sidebar-menu {
             list-style: none;
@@ -93,14 +86,9 @@
             color: #ffffff;
         }
 
-        .menu-item.active {
-            background-color: var(--primary);
-            color: #ffffff;
-        }
+        .menu-item.active { background-color: var(--primary); }
 
-        /* ========================================== */
-        /* MAIN CONTENT AREA (พื้นที่เนื้อหาขวา) */
-        /* ========================================== */
+        /* MAIN CONTENT AREA */
         .main-content {
             flex-grow: 1;
             display: flex;
@@ -149,7 +137,7 @@
             color: var(--text-muted);
         }
 
-        /* DASHBOARD BODY CONTAINER */
+        /* BODY CONTENT */
         .content-body {
             padding: 40px;
             max-width: 1200px;
@@ -157,7 +145,7 @@
             margin: 0 auto;
         }
 
-        /* STAT CARDS (กล่องแสดงสถานะรวม) */
+        /* STAT CARDS */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -170,7 +158,6 @@
             padding: 24px;
             border-radius: 16px;
             border: 1px solid rgba(226, 232, 240, 0.8);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
         .stat-label {
@@ -187,28 +174,21 @@
             color: #0f172a;
         }
 
-        /* ตารางพนักงานหลัก */
+        /* TABLE */
         .table-card {
             background: #ffffff;
             border-radius: 20px;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.02), 0 10px 15px -3px rgb(0 0 0 / 0.03);
             border: 1px solid rgba(226, 232, 240, 0.8);
             padding: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.02);
         }
 
-        .card-header {
-            margin-bottom: 20px;
-        }
-
-        .card-header h3 {
-            font-size: 18px;
-            font-weight: 700;
-        }
+        .card-header { margin-bottom: 20px; }
+        .card-header h3 { font-size: 18px; font-weight: 700; }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            text-align: left;
         }
 
         th {
@@ -218,13 +198,13 @@
             font-weight: 600;
             border-bottom: 1px solid var(--border-color);
             background-color: #f8fafc;
+            text-align: left;
         }
 
         td {
             padding: 16px 20px;
             border-bottom: 1px solid #f1f5f9;
             font-size: 15px;
-            font-weight: 500;
             color: #334155;
             vertical-align: middle;
         }
@@ -244,7 +224,6 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
-        /* สถานะ Badge */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -256,7 +235,6 @@
         .badge-active { background-color: var(--success-bg); color: var(--success-text); }
         .badge-inactive { background-color: var(--danger-bg); color: var(--danger-text); }
 
-        /* ปุ่มแก้ไข */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -266,202 +244,99 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
             font-family: inherit;
             border: 1px solid transparent;
+            transition: all 0.2s;
         }
 
-        .btn-edit {
-            background-color: #ffffff;
-            color: #475569;
-            border: 1px solid #e2e8f0;
-        }
+        .btn-edit { background-color: #ffffff; color: #475569; border: 1px solid #e2e8f0; }
+        .btn-edit:hover { background-color: #f8fafc; border-color: #cbd5e1; transform: translateY(-1px); }
 
-        .btn-edit:hover {
-            background-color: #f8fafc;
-            border-color: #cbd5e1;
-            transform: translateY(-1px);
-        }
-
-        /* ========================================== */
-        /* MODAL POP-UP (หน้าต่างแก้ไขด้านบน) */
-        /* ========================================== */
+        /* MODAL POP-UP */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background-color: rgba(15, 23, 42, 0.4);
             backdrop-filter: blur(4px);
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 60px;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
+            display: flex; justify-content: center; align-items: flex-start;
+            padding-top: 60px; z-index: 1000;
+            opacity: 0; pointer-events: none;
             transition: all 0.3s ease;
         }
 
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
         .modal-box {
-            background: #ffffff;
-            border-radius: 24px;
-            width: 100%;
-            max-width: 480px;
+            background: #ffffff; border-radius: 24px; width: 100%; max-width: 480px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-            transform: translateY(-40px);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translateY(-40px); transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             overflow: hidden;
         }
 
-        .modal-overlay.active .modal-box {
-            transform: translateY(0);
-        }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
 
         .modal-header-profile {
             background: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 100%);
-            padding: 32px 24px;
-            text-align: center;
-            position: relative;
+            padding: 32px 24px; text-align: center; position: relative;
             border-bottom: 1px solid #e2e8f0;
         }
 
-        .modal-avatar-wrapper {
-            position: relative;
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 12px auto;
-        }
-
-        .modal-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #ffffff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+        .modal-avatar-wrapper { position: relative; width: 100px; height: 100px; margin: 0 auto 12px auto; }
+        .modal-avatar { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 4px solid #ffffff; }
 
         .file-input-label {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            background-color: var(--primary);
-            color: white;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-        }
-
-        .modal-header-profile h3 {
-            margin: 0;
-            font-size: 18px;
-            color: #0f172a;
-            font-weight: 700;
+            position: absolute; bottom: 0; right: 0; background-color: var(--primary);
+            color: white; width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer;
         }
 
         .modal-body { padding: 24px; }
-
         .form-group { margin-bottom: 18px; }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
 
         .modal-body input[type="text"], .modal-body select {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 12px 16px;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            font-size: 15px;
-            font-family: inherit;
+            width: 100%; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 15px; font-family: inherit;
         }
+        .modal-body input[type="text"]:focus, .modal-body select:focus { border-color: var(--primary); outline: none; }
 
-        .modal-body input[type="text"]:focus, .modal-body select:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
-        }
-
-        .modal-footer {
-            padding: 0 24px 24px 24px;
-            display: flex;
-            gap: 12px;
-        }
-
+        .modal-footer { padding: 0 24px 24px 24px; display: flex; gap: 12px; }
         .modal-footer .btn { flex: 1; padding: 12px; border-radius: 12px; }
-
         .btn-cancel { background-color: #f1f5f9; color: #475569; }
-
         .btn-save-modal { background-color: var(--primary); color: white; }
-        .btn-save-modal:hover { background-color: var(--primary-hover); }
     </style>
 </head>
 <body>
 
     <div class="sidebar">
-        <div class="sidebar-brand">
-            ⚡ Core<span>HR</span>
-        </div>
+        <div class="sidebar-brand">⚡ Core<span>HR</span></div>
         <ul class="sidebar-menu">
-            <li><a href="#" class="menu-item"><span style="font-size:18px;">📊</span> หน้าแรก</a></li>
-            <li><a href="#" class="menu-item active"><span style="font-size:18px;">👥</span> รายชื่อพนักงาน</a></li>
-            <li><a href="#" class="menu-item"><span style="font-size:18px;">⚙️</span> ตั้งค่าระบบ</a></li>
+            <li><a href="#" class="menu-item"><span>📊</span> หน้าแรก</a></li>
+            <li><a href="#" class="menu-item active"><span>👥</span> รายชื่อพนักงาน</a></li>
+            <li><a href="#" class="menu-item"><span>⚙️</span> ตั้งค่าระบบ</a></li>
         </ul>
     </div>
 
     <div class="main-content">
         <div class="navbar">
-            <div class="nav-title">
-                <h1>ระบบจัดการข้อมูลพนักงาน</h1>
-            </div>
+            <div class="nav-title"><h1>ระบบจัดการข้อมูลพนักงาน</h1></div>
             <div class="nav-user">
                 <div class="user-info" style="text-align: right;">
-                    <span class="user-name">คุณแอดมิน (ตัวเรา)</span>
+                    <span class="user-name">คุณแอดมิน</span>
                     <span class="user-role">Super Admin</span>
                 </div>
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Admin Avatar">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Admin">
             </div>
         </div>
 
         <div class="content-body">
-            
             <div class="stats-grid">
-                <div class="stat-card">
-                    <span class="stat-label">พนักงานทั้งหมด</span>
-                    <div class="stat-value" id="stat-total">3 คน</div>
-                </div>
-                <div class="stat-card" style="border-left: 4px solid var(--success);">
-                    <span class="stat-label">กำลังใช้งาน</span>
-                    <div class="stat-value" id="stat-active" style="color: var(--success);">2 คน</div>
-                </div>
-                <div class="stat-card" style="border-left: 4px solid var(--danger);">
-                    <span class="stat-label">ระงับใช้งาน</span>
-                    <div class="stat-value" id="stat-inactive" style="color: var(--danger);">1 คน</div>
-                </div>
+                <div class="stat-card"><span class="stat-label">พนักงานทั้งหมด</span><div class="stat-value" id="stat-total">0 คน</div></div>
+                <div class="stat-card" style="border-left: 4px solid var(--success);"><span class="stat-label">กำลังใช้งาน</span><div class="stat-value" id="stat-active" style="color: var(--success);">0 คน</div></div>
+                <div class="stat-card" style="border-left: 4px solid var(--danger);"><span class="stat-label">ระงับใช้งาน</span><div class="stat-value" id="stat-inactive" style="color: var(--danger);">0 คน</div></div>
             </div>
 
             <div class="table-card">
-                <div class="card-header">
-                    <h3>ตารางข้อมูลพนักงานล่าสุด</h3>
-                </div>
+                <div class="card-header"><h3>ตารางข้อมูลพนักงานล่าสุด</h3></div>
                 <table>
                     <thead>
                         <tr>
@@ -471,11 +346,9 @@
                             <th style="width: 100px; text-align: center;">จัดการ</th>
                         </tr>
                     </thead>
-                    <tbody id="table-body">
-                        </tbody>
+                    <tbody id="table-body"></tbody>
                 </table>
             </div>
-
         </div>
     </div>
 
@@ -483,31 +356,17 @@
         <div class="modal-box">
             <div class="modal-header-profile">
                 <div class="modal-avatar-wrapper">
-                    <img src="" class="modal-avatar" id="modal-img-preview" alt="User Profile">
+                    <img src="" class="modal-avatar" id="modal-img-preview" alt="Preview">
                     <label class="file-input-label" for="image-uploader">📷</label>
                     <input type="file" id="image-uploader" accept="image/*" style="display: none;" onchange="previewImage(event)">
                 </div>
                 <h3>แก้ไขข้อมูลโปรไฟล์</h3>
             </div>
-            
             <div class="modal-body">
-                <div class="form-group">
-                    <label>ชื่อ - นามสกุล</label>
-                    <input type="text" id="modal-input-name">
-                </div>
-                <div class="form-group">
-                    <label>ตำแหน่งงาน</label>
-                    <input type="text" id="modal-input-role">
-                </div>
-                <div class="form-group">
-                    <label>สถานะการใช้งาน</label>
-                    <select id="modal-input-status">
-                        <option value="ใช้งานอยู่">ใช้งานอยู่</option>
-                        <option value="ระงับใช้งาน">ระงับใช้งาน</option>
-                    </select>
-                </div>
+                <div class="form-group"><label>ชื่อ - นามสกุล</label><input type="text" id="modal-input-name"></div>
+                <div class="form-group"><label>ตำแหน่งงาน</label><input type="text" id="modal-input-role"></div>
+                <div class="form-group"><label>สถานะการใช้งาน</label><select id="modal-input-status"><option value="ใช้งานอยู่">ใช้งานอยู่</option><option value="ระงับใช้งาน">ระงับใช้งาน</option></select></div>
             </div>
-
             <div class="modal-footer">
                 <button class="btn btn-cancel" onclick="closeModal()">ยกเลิก</button>
                 <button class="btn btn-save-modal" onclick="saveModalData()">บันทึกข้อมูล</button>
@@ -516,7 +375,6 @@
     </div>
 
     <script>
-        // ข้อมูลหลักในระบบ
         let employees = [
             { id: 1, name: 'สมชาย ใจดี', role: 'Web Developer', status: 'ใช้งานอยู่', img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=150&q=80' },
             { id: 2, name: 'สมศรี มีสุข', role: 'UX/UI Designer', status: 'ใช้งานอยู่', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80' },
@@ -525,46 +383,24 @@
 
         let currentEditingId = null;
 
-        // คำนวณตัวเลขและแสดงผลตาราง
         function renderTable() {
             const tbody = document.getElementById('table-body');
             tbody.innerHTML = '';
-
-            let activeCount = 0;
-            let inactiveCount = 0;
+            let activeCount = 0, inactiveCount = 0;
 
             employees.forEach(emp => {
-                if (emp.status === 'ใช้งานอยู่') activeCount++;
-                else inactiveCount++;
+                if (emp.status === 'ใช้งานอยู่') activeCount++; else inactiveCount++;
 
                 const tr = document.createElement('tr');
-
-                const nameTd = document.createElement('td');
-                nameTd.className = 'profile-cell';
-                nameTd.innerHTML = `
-                    <img src="${emp.img}" class="avatar" alt="Avatar">
-                    <span>${emp.name}</span>
+                tr.innerHTML = `
+                    <td class="profile-cell"><img src="${emp.img}" class="avatar"><span>${emp.name}</span></td>
+                    <td>${emp.role}</td>
+                    <td><span class="badge ${emp.status === 'ใช้งานอยู่' ? 'badge-active' : 'badge-inactive'}">${emp.status}</span></td>
+                    <td style="text-align:center;"><button class="btn btn-edit" onclick="openEditModal(${emp.id})">แก้ไข</button></td>
                 `;
-
-                const roleTd = document.createElement('td');
-                roleTd.textContent = emp.role;
-
-                const statusTd = document.createElement('td');
-                const badgeClass = emp.status === 'ใช้งานอยู่' ? 'badge badge-active' : 'badge badge-inactive';
-                statusTd.innerHTML = `<span class="${badgeClass}">${emp.status}</span>`;
-
-                const actionTd = document.createElement('td');
-                actionTd.style.textAlign = 'center';
-                actionTd.innerHTML = `<button class="btn btn-edit" onclick="openEditModal(${emp.id})">แก้ไข</button>`;
-
-                tr.appendChild(nameTd);
-                tr.appendChild(roleTd);
-                tr.appendChild(statusTd);
-                tr.appendChild(actionTd);
                 tbody.appendChild(tr);
             });
 
-            // อัปเดตการ์ดตัวเลขด้านบนแบบ Dynamic
             document.getElementById('stat-total').textContent = `${employees.length} คน`;
             document.getElementById('stat-active').textContent = `${activeCount} คน`;
             document.getElementById('stat-inactive').textContent = `${inactiveCount} คน`;
@@ -573,7 +409,6 @@
         function openEditModal(id) {
             currentEditingId = id;
             const emp = employees.find(e => e.id === id);
-
             if (emp) {
                 document.getElementById('modal-input-name').value = emp.name;
                 document.getElementById('modal-input-role').value = emp.role;
@@ -583,18 +418,13 @@
             }
         }
 
-        function closeModal() {
-            document.getElementById('editModal').classList.remove('active');
-            currentEditingId = null;
-        }
+        function closeModal() { document.getElementById('editModal').classList.remove('active'); currentEditingId = null; }
 
         function previewImage(event) {
             const file = event.target.files[0];
             if (file) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
-                    document.getElementById('modal-img-preview').src = e.target.result;
-                }
+                reader.onload = function(e) { document.getElementById('modal-img-preview').src = e.target.result; }
                 reader.readAsDataURL(file);
             }
         }
@@ -605,19 +435,12 @@
             const newStatus = document.getElementById('modal-input-status').value;
             const newImg = document.getElementById('modal-img-preview').src;
 
-            if (!newName || !newRole) {
-                alert('กรุณากรอกข้อมูลให้ครบถ้วนด้วยนะครับ');
-                return;
-            }
+            if (!newName || !newRole) { alert('กรุณากรอกข้อมูลให้ครบถ้วน'); return; }
 
-            const empIndex = employees.findIndex(e => e.id === currentEditingId);
-            if (empIndex !== -1) {
-                employees[empIndex].name = newName;
-                employees[empIndex].role = newRole;
-                employees[empIndex].status = newStatus;
-                employees[empIndex].img = newImg;
+            const index = employees.findIndex(e => e.id === currentEditingId);
+            if (index !== -1) {
+                employees[index] = { ...employees[index], name: newName, role: newRole, status: newStatus, img: newImg };
             }
-
             closeModal();
             renderTable();
         }
